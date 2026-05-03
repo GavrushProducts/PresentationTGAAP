@@ -3,84 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telegram Bot для Записи Клиентов</title>
+    <meta name="description" content="Telegram Bot для автоматизации записи клиентов. Минимизируйте потери времени и увеличивайте доход.">
+    <title>Telegram Bot для Записи Клиентов | GavrushProducts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #111318;
+            --bg-glass: rgba(255, 255, 255, 0.04);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --accent-primary: #7c3aed;
+            --accent-secondary: #06b6d4;
+            --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            width: 100%;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        html, body {
+            height: 100%;
             overflow: hidden;
         }
 
+        body {
+            font-family: 'Inter', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #0f0a20 50%, #1a0a2e 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 3px;
+            transition: width 0.4s cubic-bezier(0.33, 0.66, 0.66, 1);
+            width: 0%;
+            z-index: 100;
+        }
+
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 25px 40px;
             text-align: center;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-logo {
+            margin-bottom: 12px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .header-logo img {
+            height: 70px;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5));
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .header-logo img:hover {
+            transform: scale(1.15) rotate(5deg);
+            filter: drop-shadow(0 0 30px rgba(124, 58, 237, 0.8));
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(124, 58, 237, 0.8)); }
         }
 
         .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+            color: var(--accent-secondary);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-secondary);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.2);
         }
 
         .header p {
-            font-size: 1.2em;
-            opacity: 0.95;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
         .content {
-            padding: 40px;
-            max-height: 70vh;
+            flex: 1;
             overflow-y: auto;
+            padding: 50px 45px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-primary) var(--bg-secondary);
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 10px;
         }
 
         .section {
             display: none;
-            animation: fadeIn 0.5s ease-in;
+            opacity: 0;
+            transform: translateX(60px);
+            animation: slideIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         .section.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section.exit {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+
+        @keyframes slideOut {
+            to {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
         }
 
         .section h2 {
-            color: #667eea;
-            font-size: 2em;
-            margin-bottom: 20px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 15px;
+            font-family: 'Plus Jakarta Sans', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(6, 182, 212, 0.1) 100%);
+            color: var(--accent-primary);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-primary);
+            animation: fadeInUp 0.6s ease-out;
+            display: inline-block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .section h3 {
-            color: #764ba2;
-            font-size: 1.3em;
-            margin-top: 20px;
-            margin-bottom: 10px;
+            font-family: 'Plus Jakarta Sans', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-top: 28px;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .section p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease-out 0.15s both;
         }
 
         .feature-list {
@@ -89,170 +243,189 @@
         }
 
         .feature-list li {
-            padding: 12px 0;
-            padding-left: 30px;
+            padding: 12px 0 12px 35px;
             position: relative;
-            font-size: 1.1em;
-            line-height: 1.6;
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            animation: fadeInUp 0.6s ease-out both;
         }
 
-        .feature-list li:before {
+        .feature-list li:nth-child(1) { animation-delay: 0.2s; }
+        .feature-list li:nth-child(2) { animation-delay: 0.25s; }
+        .feature-list li:nth-child(3) { animation-delay: 0.3s; }
+        .feature-list li:nth-child(4) { animation-delay: 0.35s; }
+        .feature-list li:nth-child(5) { animation-delay: 0.4s; }
+
+        .feature-list li::before {
             content: "✓";
             position: absolute;
             left: 0;
-            color: #667eea;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-
-        .pricing-box {
-            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-            padding: 25px;
-            border-radius: 15px;
-            margin: 20px 0;
-            border-left: 5px solid #667eea;
-        }
-
-        .pricing-box .price {
-            font-size: 2em;
-            font-weight: bold;
-            color: #667eea;
-            margin: 10px 0;
-        }
-
-        .faq-item {
-            margin: 20px 0;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 10px;
-            border-left: 4px solid #764ba2;
-        }
-
-        .faq-item strong {
-            color: #667eea;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .footer {
-            background: #f5f5f5;
-            padding: 30px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .nav-button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .nav-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .nav-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .slide-counter {
-            color: #667eea;
-            font-weight: 600;
-            font-size: 1.1em;
+            color: var(--accent-secondary);
+            font-weight: 700;
+            font-size: 1.3em;
         }
 
         .highlight {
-            background: #fff3cd;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 15px 0;
-            border-left: 4px solid #ffc107;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            padding: 24px;
+            border-radius: 16px;
+            margin: 25px 0;
+            backdrop-filter: blur(12px);
+            border-left: 3px solid var(--accent-primary);
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .highlight strong {
+            color: var(--accent-primary);
         }
 
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 20px 0;
+            gap: 18px;
+            margin: 25px 0;
         }
 
         .benefit-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            padding: 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
             text-align: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.2s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.25s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.35s; }
+        .benefit-card:nth-child(5) { animation-delay: 0.4s; }
+        .benefit-card:nth-child(6) { animation-delay: 0.45s; }
+
+        .benefit-card:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: var(--accent-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
         }
 
         .benefit-card h4 {
-            font-size: 1.1em;
+            font-family: 'Plus Jakarta Sans', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--text-primary);
             margin-bottom: 10px;
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
+        .benefit-card p {
+            font-size: 0.95em;
+            color: var(--text-secondary);
+            margin: 0;
         }
 
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
+        .pricing-box {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            padding: 28px;
+            border-radius: 16px;
+            margin: 20px 0;
+            backdrop-filter: blur(12px);
+            border-left: 3px solid var(--accent-secondary);
+            animation: fadeInUp 0.6s ease-out 0.2s both;
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: #667eea;
-            border-radius: 10px;
+        .pricing-box h3 {
+            margin-top: 0;
+            color: var(--accent-primary);
         }
 
-        .text-center {
-            text-align: center;
+        .pricing-box .price {
+            font-size: 2.2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 15px 0;
         }
 
-        .text-muted {
-            color: #666;
+        .faq-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 18px 0;
+            backdrop-filter: blur(12px);
+            border-left: 3px solid var(--accent-secondary);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
         }
 
-        strong {
-            color: #667eea;
+        .faq-item:nth-child(2) { animation-delay: 0.25s; }
+        .faq-item:nth-child(3) { animation-delay: 0.3s; }
+        .faq-item:nth-child(4) { animation-delay: 0.35s; }
+        .faq-item:nth-child(5) { animation-delay: 0.4s; }
+
+        .faq-item:hover {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: var(--accent-secondary);
+        }
+
+        .faq-item strong {
+            display: block;
+            color: var(--accent-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 0.98em;
         }
 
         .screenshots-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 25px 0;
         }
 
-        .screenshot {
-            border-radius: 10px;
+        .screenshot-container {
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .screenshot-container:nth-child(1) { animation-delay: 0.2s; }
+        .screenshot-container:nth-child(2) { animation-delay: 0.25s; }
+        .screenshot-container:nth-child(3) { animation-delay: 0.3s; }
+
+        .screenshot, .screenshot-full {
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s;
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.2);
             cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--border-glass);
             max-width: 100%;
             height: auto;
         }
 
-        .screenshot:hover {
-            transform: scale(1.05);
+        .screenshot:hover, .screenshot-full:hover {
+            transform: scale(1.08);
+            box-shadow: 0 16px 48px rgba(124, 58, 237, 0.4);
         }
 
-        .screenshot-full {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            margin: 20px 0;
+        .screenshot-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-top: 12px;
+            font-weight: 500;
         }
 
         .modal {
@@ -263,7 +436,14 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .modal-content {
@@ -272,296 +452,459 @@
             max-width: 90%;
             max-height: 90vh;
             margin-top: 5vh;
-            border-radius: 10px;
+            border-radius: 20px;
+            animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .close-modal {
             position: fixed;
-            top: 20px;
+            top: 30px;
             right: 40px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
+            color: var(--text-primary);
+            font-size: 42px;
+            font-weight: 300;
             cursor: pointer;
             z-index: 1001;
+            transition: all 0.2s ease;
+            line-height: 1;
         }
 
         .close-modal:hover {
-            color: #ccc;
+            color: var(--accent-secondary);
+            transform: scale(1.2);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+            border-top: 1px solid var(--border-glass);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-button {
+            background: var(--bg-glass);
+            border: 1.5px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(12px);
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: rgba(124, 58, 237, 0.15);
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-glass);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid transparent;
+        }
+
+        .dot.active {
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+            transform: scale(1.25);
+        }
+
+        .dot:hover {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        strong {
+            color: var(--accent-primary);
+        }
+
+        a {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                height: auto;
+                min-height: 100vh;
+                border-radius: 16px;
+            }
+
+            .header {
+                padding: 35px 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 0.95em;
+            }
+
+            .header-logo img {
+                height: 70px;
+            }
+
+            .content {
+                padding: 35px 25px;
+            }
+
+            .section h2 {
+                font-size: 1.6em;
+            }
+
+            .section p {
+                font-size: 0.95em;
+            }
+
+            .footer {
+                padding: 20px 25px;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-button {
+                flex: 1;
+                max-width: 120px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="progress-bar" id="progressBar"></div>
+
     <div class="container">
-        <div class="header">
-            <div style="margin-bottom: 20px;">
+        <div class="header" id="header">
+            <div class="header-logo">
                 <a href="https://t.me/Gavrushmisha" target="_blank" style="text-decoration: none; display: inline-block;">
-                    <img src="Gavrush.png?v=2" alt="Logo" style="height: 100px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                    <img src="Gavrush.png?v=3" alt="GavrushProducts Logo">
                 </a>
             </div>
-            <h1>🤖 Telegram Bot для записи клиентов</h1>
-            <p>Автоматизация управления расписанием прямо в Telegram</p>
+            <h1>🤖 Telegram Bot</h1>
+            <p>Автоматизируйте запись клиентов прямо в Telegram</p>
         </div>
 
-        <div class="content">
-            <!-- Slide 1: Проблема -->
+        <div class="content" id="content">
+            <!-- Слайд 1: Проблема -->
             <div class="section active">
                 <h2>❌ Проблема</h2>
-                <p style="font-size: 1.1em; margin: 20px 0; line-height: 1.8;">
-                    Мастера красоты и специалисты услуг сталкиваются с проблемами управления расписанием:
-                </p>
+                <p>Мастера красоты и специалисты услуг теряют время и деньги:</p>
                 <ul class="feature-list">
                     <li>Потеря клиентов из-за неудобства записи</li>
-                    <li>Нужна постоянная коммуникация по телефону и мессенджерам</li>
-                    <li>Сложность отслеживания свободных слотов</li>
-                    <li>Нет автоматизации напоминаний о записях</li>
-                    <li>Скопление информации в разных местах</li>
+                    <li>Часы потраченные на телефонные звонки и переписку</li>
+                    <li>Сложность управления расписанием</li>
+                    <li>Нет автоматических напоминаний</li>
+                    <li>Информация разбросана по мессенджерам</li>
                 </ul>
                 <div class="highlight text-center">
-                    <strong>Результат:</strong> потеря времени, деньги, стресс
+                    <strong>Результат:</strong> упущенные возможности, стресс и финансовые потери
                 </div>
             </div>
 
-            <!-- Slide 2: Решение -->
+            <!-- Слайд 2: Решение -->
             <div class="section">
                 <h2>✨ Решение</h2>
-                <p style="font-size: 1.1em; margin: 20px 0;">
-                    <strong>Telegram Bot + Mini App</strong> для полной автоматизации записи клиентов
-                </p>
-                <p style="font-size: 1.05em; color: #666; margin: 15px 0;">
-                    Клиент открывает бота → выбирает услугу → выбирает дату и время → подтверждает запись → всё готово!
-                </p>
+                <p><strong>Telegram Bot + Mini App</strong> для полной автоматизации записи</p>
+                <p style="color: var(--text-primary); font-size: 1.1em; margin: 20px 0;">Клиент открывает бота → выбирает услугу → выбирает дату и время → подтверждает запись</p>
                 <div class="highlight">
-                    ✅ Всё прямо в Telegram — никаких сайтов и браузеров<br>
-                    ✅ Гибкая система записи с поддержкой услуг разной длительности<br>
-                    ✅ Интеллектуальное расписание — бот автоматически показывает свободные слоты
+                    <strong style="display: block; margin-bottom: 10px;">✅ Всё в Telegram, без сайтов</strong>
+                    Клиенты записываются прямо в мессенджере, где они уже находятся
+                    <br><br>
+                    <strong style="display: block; margin-bottom: 10px; margin-top: 15px;">✅ Полная автоматизация</strong>
+                    Вы получаете уведомления, клиенты получают подтверждения и напоминания
+                    <br><br>
+                    <strong style="display: block; margin-bottom: 10px; margin-top: 15px;">✅ Работает 24/7</strong>
+                    Клиенты записываются когда удобно, бот никогда не спит
                 </div>
             </div>
 
-            <!-- Slide 3: Основные возможности -->
+            <!-- Слайд 3: Возможности -->
             <div class="section">
                 <h2>🎯 Основные возможности</h2>
-                <h3>Для клиентов:</h3>
+                <h3>Для ваших клиентов:</h3>
                 <ul class="feature-list">
-                    <li>Прямая запись в Telegram через Mini App</li>
+                    <li>Прямая запись в Telegram через красивый интерфейс</li>
                     <li>Выбор удобной даты и времени из свободных слотов</li>
-                    <li>Просмотр своей записи и отмена при необходимости</li>
-                    <li>Автоматические напоминания за 24ч до записи</li>
+                    <li>Просмотр своей записи и отмена если нужно</li>
+                    <li>Автоматическое напоминание за 24 часа до визита</li>
                 </ul>
-                <h3>Для мастера:</h3>
+                <h3 style="margin-top: 30px;">Для вас:</h3>
                 <ul class="feature-list">
-                    <li>Полный контроль через админ-панель</li>
-                    <li>Управление клиентами и историей записей</li>
-                    <li>Редактирование расписания и блокирование дней</li>
-                    <li>Безопасное хранение данных клиентов</li>
+                    <li>Полная админ-панель для управления записями</li>
+                    <li>Список всех клиентов и история визитов</li>
+                    <li>Управление расписанием и блокирование дней</li>
+                    <li>Безопасное хранение данных</li>
                 </ul>
                 <div style="margin-top: 30px; text-align: center;">
-                    <img src="pasted-1777474072089-0.png" alt="Admin Panel" class="screenshot-full" style="max-width: 300px;" onclick="openModal(this.src)">
-                    <p style="color: #999; font-size: 0.9em; margin-top: 10px;">Панель управления мастера</p>
+                    <img src="pasted-1777474072089-0.png" alt="Admin Panel" class="screenshot-full" style="max-width: 320px;" onclick="openModal(this.src)">
+                    <p class="screenshot-label">👆 Нажми, чтобы увеличить</p>
                 </div>
             </div>
 
-            <!-- Slide 4: Техстек -->
+            <!-- Слайд 4: Техстек -->
             <div class="section">
                 <h2>⚙️ Технологический стек</h2>
                 <div class="benefits-grid">
                     <div class="benefit-card">
-                        <h4>Telegram Bot</h4>
+                        <h4>🤖 Telegram Bot</h4>
                         <p>Python + Aiogram 3</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Backend API</h4>
+                        <h4>🔌 Backend API</h4>
                         <p>FastAPI + uvicorn</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>База данных</h4>
+                        <h4>💾 База данных</h4>
                         <p>PostgreSQL</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Frontend</h4>
+                        <h4>🎨 Frontend</h4>
                         <p>HTML + CSS + JS</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Уведомления</h4>
-                        <p>Aiogram Bot API</p>
+                        <h4>🔔 Уведомления</h4>
+                        <p>Telegram Bot API</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Хостинг</h4>
+                        <h4>☁️ Хостинг</h4>
                         <p>Railway / VPS</p>
                     </div>
                 </div>
-                <div class="highlight text-center" style="margin-top: 20px;">
-                    Надёжная, масштабируемая архитектура, готовая к развитию
+                <div class="highlight text-center">
+                    🚀 Надёжная, масштабируемая архитектура, готовая к росту вашего бизнеса
                 </div>
             </div>
 
-            <!-- Slide 5: Как это работает -->
+            <!-- Слайд 5: Как это работает -->
             <div class="section">
-                <h2>🔄 Как это работает - Пошагово</h2>
-                <p style="font-size: 1.05em; color: #667eea; margin-bottom: 20px;"><strong>Шаг 1: Выбор услуги</strong></p>
-                <p style="color: #666; margin-bottom: 15px;">Клиент видит все доступные услуги с ценами и длительностью</p>
-                <div style="text-align: center;">
-                    <img src="pasted-1777474123059-0.png" alt="Step 1" class="screenshot-full" style="max-width: 280px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
+                <h2>🔄 Как это работает</h2>
+                <h3>📸 Шаг 1: Выбор услуги</h3>
+                <p>Клиент видит все услуги с ценами и длительностью</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="pasted-1777474123059-0.png" alt="Step 1" class="screenshot-full" style="max-width: 280px;" onclick="openModal(this.src)">
+                    <p class="screenshot-label">👆 Нажми, чтобы увеличить</p>
                 </div>
 
-                <p style="font-size: 1.05em; color: #667eea; margin-top: 30px; margin-bottom: 15px;"><strong>Шаг 2: Выбор даты и времени</strong></p>
-                <p style="color: #666; margin-bottom: 15px;">Календарь показывает только свободные дни, занятые слоты недоступны</p>
-                <div style="text-align: center;">
-                    <img src="pasted-1777474149910-0.png" alt="Step 2" class="screenshot-full" style="max-width: 280px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
+                <h3>📅 Шаг 2: Выбор даты и времени</h3>
+                <p>Календарь показывает только свободные дни, занятые слоты неактивны</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="pasted-1777474149910-0.png" alt="Step 2" class="screenshot-full" style="max-width: 280px;" onclick="openModal(this.src)">
+                    <p class="screenshot-label">👆 Нажми, чтобы увеличить</p>
                 </div>
 
-                <p style="font-size: 1.05em; color: #667eea; margin-top: 30px; margin-bottom: 15px;"><strong>Шаг 3: Ввод контактов</strong></p>
-                <p style="color: #666; margin-bottom: 15px;">Клиент оставляет своё имя и номер телефона</p>
-                <div style="text-align: center;">
-                    <img src="pasted-1777474187939-0.png" alt="Step 3" class="screenshot-full" style="max-width: 280px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
+                <h3>📞 Шаг 3: Ввод контактов</h3>
+                <p>Клиент оставляет свои данные для связи</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="pasted-1777474187939-0.png" alt="Step 3" class="screenshot-full" style="max-width: 280px;" onclick="openModal(this.src)">
+                    <p class="screenshot-label">👆 Нажми, чтобы увеличить</p>
                 </div>
             </div>
 
-            <!-- Slide 5.5: Подтверждение и результат -->
+            <!-- Слайд 6: Подтверждение -->
             <div class="section">
                 <h2>✅ Подтверждение записи</h2>
-                <p style="font-size: 1.05em; color: #667eea; margin-bottom: 15px;"><strong>Шаг 4: Проверка данных перед подтверждением</strong></p>
-                <p style="color: #666; margin-bottom: 15px;">Клиент видит все детали записи и может отредактировать при необходимости</p>
-                <div style="text-align: center;">
-                    <img src="pasted-1777474208714-0.png" alt="Step 4" class="screenshot-full" style="max-width: 280px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
+                <h3>🔍 Шаг 4: Проверка перед подтверждением</h3>
+                <p>Клиент видит все детали и может отредактировать если что-то не так</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <img src="pasted-1777474208714-0.png" alt="Step 4" class="screenshot-full" style="max-width: 280px;" onclick="openModal(this.src)">
+                    <p class="screenshot-label">👆 Нажми, чтобы увеличить</p>
                 </div>
 
-                <p style="font-size: 1.05em; color: #667eea; margin-top: 30px; margin-bottom: 15px;"><strong>Успешная запись!</strong></p>
-                <p style="color: #666; margin-bottom: 15px;">Клиент видит поздравление в Mini App и получает подтверждение в Telegram</p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;">
+                <h3>🎉 Успешная запись!</h3>
+                <p>Клиент видит поздравление в Mini App и получает подтверждение в Telegram</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
                     <div style="text-align: center;">
-                        <img src="pasted-1777474226905-0.png" alt="Success" class="screenshot-full" style="max-width: 250px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
-                        <p style="color: #999; font-size: 0.9em; margin-top: 10px;">В Mini App</p>
+                        <img src="pasted-1777474226905-0.png" alt="Success in App" class="screenshot-full" style="max-width: 250px;" onclick="openModal(this.src)">
+                        <p class="screenshot-label">В Mini App</p>
                     </div>
                     <div style="text-align: center;">
-                        <img src="pasted-1777474258640-0.png" alt="Bot confirmation" class="screenshot-full" style="max-width: 280px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="openModal(this.src)">
-                        <p style="color: #999; font-size: 0.9em; margin-top: 10px;">В Telegram боте</p>
+                        <img src="pasted-1777474258640-0.png" alt="Success in Telegram" class="screenshot-full" style="max-width: 280px;" onclick="openModal(this.src)">
+                        <p class="screenshot-label">В Telegram</p>
                     </div>
                 </div>
 
-                <div class="highlight" style="margin-top: 30px;">
-                    Весь процесс занимает <strong>2-3 минуты</strong> и происходит прямо в Telegram!<br>
-                    Мастер получает уведомление о новой записи и может управлять ей через админ-панель.
+                <div class="highlight text-center">
+                    Весь процесс занимает 2–3 минуты. Вы сразу получаете уведомление и можете управлять записью
                 </div>
             </div>
 
-            <!-- Slide 6: Кому это подходит -->
+            <!-- Слайд 7: Для кого -->
             <div class="section">
                 <h2>👥 Для кого это подходит</h2>
                 <div class="benefits-grid">
                     <div class="benefit-card">
-                        <h4>Мастера красоты</h4>
+                        <h4>💅 Мастера красоты</h4>
                         <p>Маникюр, педикюр, наращивание, окрашивание</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Салоны красоты</h4>
+                        <h4>💇 Салоны красоты</h4>
                         <p>Полный спектр услуг</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Косметологи</h4>
+                        <h4>✨ Косметологи</h4>
                         <p>Процедуры и консультации</p>
                     </div>
                     <div class="benefit-card">
-                        <h4>Тренеры</h4>
+                        <h4>💪 Тренеры</h4>
                         <p>Персональные занятия</p>
                     </div>
                 </div>
                 <p style="text-align: center; margin-top: 30px; font-size: 1.1em;">
-                    <strong>Любые специалисты с ограниченным расписанием (1-5+ клиентов в день)</strong>
+                    <strong>Любые специалисты с ограниченным расписанием (1–5+ клиентов в день)</strong>
                 </p>
             </div>
 
-            <!-- Slide 7: Стоимость -->
+            <!-- Слайд 8: Стоимость -->
             <div class="section">
                 <h2>💰 Стоимость</h2>
 
                 <div class="pricing-box">
-                    <h3 style="margin-top: 0; color: #667eea;">Разработка + Mini App</h3>
-                    <p style="color: #666; margin-bottom: 10px;">Полная настройка под ваш бизнес (название бота, услуги, время работы, фото и ссылки на соцсети)</p>
+                    <h3 style="margin-top: 0;">Разработка + Mini App</h3>
+                    <p>Полная настройка под ваш бизнес (название, услуги, время работы, фото, соцсети)</p>
                     <div class="price">4 000₽</div>
-                    <p style="color: #999; font-size: 0.95em;">Единоразовая оплата</p>
+                    <p style="color: var(--text-secondary); font-size: 0.95em;">Единоразовая оплата</p>
                 </div>
 
                 <div class="pricing-box">
-                    <h3 style="margin-top: 0; color: #667eea;">Хостинг (бесперебойная работа бота)</h3>
+                    <h3 style="margin-top: 0;">Хостинг (бесперебойная работа)</h3>
                     <div class="price">600₽</div>
-                    <p style="color: #999; font-size: 0.95em;">Ежемесячно</p>
-                    <p style="color: #666; font-size: 0.95em; margin-top: 10px;">📌 <strong>Первый месяц бесплатно!</strong></p>
+                    <p style="color: var(--text-secondary); font-size: 0.95em;">Ежемесячно</p>
+                    <p style="color: var(--accent-secondary); font-size: 0.98em; margin-top: 12px;"><strong>📌 Первый месяц — бесплатно!</strong></p>
                 </div>
 
                 <div class="highlight text-center">
-                    ✅ Все ваши данные остаются <strong>с вами</strong> даже после пробного периода<br>
-                    ✅ Полная независимость от платформы
+                    <strong style="display: block; margin-bottom: 8px;">✅ Все данные остаются у вас</strong>
+                    Даже после истечения пробного периода — ваши данные, ваш контроль
                 </div>
             </div>
 
-            <!-- Slide 8: Что включено -->
+            <!-- Слайд 9: Что включено -->
             <div class="section">
                 <h2>📦 Что включено</h2>
                 <ul class="feature-list">
-                    <li><strong>Полная регистрация</strong> и настройка под вашу фирму</li>
-                    <li><strong>Кастомное имя бота</strong> (@your_lashes или любое другое)</li>
-                    <li><strong>Фото/аватар</strong> для бота</li>
-                    <li><strong>Ссылки на ваши соцсети</strong> в описании бота</li>
-                    <li><strong>Поддержка и помощь</strong> при возникновении проблем</li>
-                    <li><strong>Все данные вашей системы</strong> сохраняются безопасно</li>
+                    <li><strong>Полная регистрация</strong> и настройка бота</li>
+                    <li><strong>Кастомное имя бота</strong> на выбор</li>
+                    <li><strong>Аватар и описание</strong> с вашими данными</li>
+                    <li><strong>Ссылки на соцсети</strong> в описании бота</li>
+                    <li><strong>Техподдержка</strong> при возникновении проблем</li>
+                    <li><strong>Полная безопасность</strong> и шифрование данных</li>
                 </ul>
             </div>
 
-            <!-- Slide 9: FAQ -->
+            <!-- Слайд 10: FAQ -->
             <div class="section">
                 <h2>❓ Часто задаваемые вопросы</h2>
 
                 <div class="faq-item">
-                    <strong>Есть ли возможность подключения предоплаты?</strong>
-                    <p>Да, по запросу можно добавить систему предоплаты для уверенности в записи.</p>
+                    <strong>Есть ли система предоплаты?</strong>
+                    <p>Да, по запросу можно добавить систему предоплаты через платёжные системы.</p>
                 </div>
 
                 <div class="faq-item">
-                    <strong>Сколько клиентов могут одновременно записаться?</strong>
-                    <p>Неограниченно! Бот поддерживает любой объём — от пары записей в день до сотен.</p>
+                    <strong>Сколько клиентов могут записаться одновременно?</strong>
+                    <p>Неограниченно! Система масштабируется — от 10 до 1000 записей в день.</p>
                 </div>
 
                 <div class="faq-item">
-                    <strong>Что если мне нужны услуги разной длительности?</strong>
+                    <strong>Что если услуги разной длительности?</strong>
                     <p>Идеально! Система поддерживает разные временные слоты для каждой услуги.</p>
                 </div>
 
                 <div class="faq-item">
-                    <strong>Все ли будет работать после пробного периода?</strong>
-                    <p>Да! Все ваши записи, клиенты и история остаются даже после переходе на платный тариф хостинга.</p>
+                    <strong>Мои данные будут в безопасности?</strong>
+                    <p>Да! Все данные хранятся защищённо, телефоны видит только вы, не видны клиентам друг друга.</p>
                 </div>
             </div>
 
-            <!-- Slide 12: Заключение -->
+            <!-- Слайд 11: Заключение -->
             <div class="section">
-                <h2 class="text-center">🚀 Готов помочь!</h2>
-                <p style="font-size: 1.2em; text-align: center; margin: 30px 0; line-height: 1.8;">
-                    Я готов помочь вам внедрить этот бот и <strong>полностью наладить систему управления записями</strong>.
+                <h2 class="text-center">🚀 Начните прямо сейчас</h2>
+                <p style="font-size: 1.15em; text-align: center; margin: 30px 0; line-height: 1.8;">
+                    Готов помочь вам <strong>внедрить бот и поднять доход</strong> вашего бизнеса
                 </p>
-                <div style="text-align: center; margin: 30px 0;">
+                <div style="text-align: center; margin: 40px 0;">
                     <a href="https://t.me/Gavrushmisha" target="_blank" style="text-decoration: none; display: inline-block;">
-                        <img src="Gavrush.png?v=2" alt="Logo" style="height: 150px; transition: transform 0.3s; cursor: pointer;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <img src="Gavrush.png?v=3" alt="Logo" style="height: 150px; filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5)); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);" onmouseover="this.style.filter='drop-shadow(0 0 30px rgba(124, 58, 237, 0.8))'; this.style.transform='scale(1.15)';" onmouseout="this.style.filter='drop-shadow(0 0 20px rgba(124, 58, 237, 0.5))'; this.style.transform='scale(1)';">
                     </a>
                 </div>
-                <p style="font-size: 1.1em; text-align: center; margin: 20px 0; color: #667eea;">
+                <p style="font-size: 1.1em; text-align: center; color: var(--accent-secondary); margin: 20px 0;">
                     <strong>@Gavrushmisha</strong>
                 </p>
-                <p style="font-size: 1.1em; text-align: center; margin: 20px 0; color: #666;">
-                    Пишите в Telegram, если есть вопросы! 📱
+                <p style="font-size: 1.05em; text-align: center; color: var(--text-secondary);">
+                    Напишите в Telegram — ответим на все вопросы 💬
                 </p>
                 <div class="highlight text-center">
-                    <p style="font-size: 1.15em; margin: 0;">
-                        <strong>Начните экономить время и увеличивать доход прямо сейчас</strong>
-                    </p>
+                    <strong style="font-size: 1.1em; display: block;">⚡ Начните экономить время и увеличивать доход</strong>
                 </div>
             </div>
         </div>
 
         <div class="footer">
-            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Назад</button>
-            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">12</span></span>
-            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Далее →</button>
+            <div class="nav-buttons">
+                <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Назад</button>
+                <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Далее →</button>
+            </div>
+            <div class="nav-dots" id="navDots"></div>
         </div>
     </div>
 
@@ -571,6 +914,80 @@
     </div>
 
     <script>
+        const TOTAL_SLIDES = 11;
+        let currentSlide = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const slides = document.querySelectorAll('.section');
+        const progressBar = document.getElementById('progressBar');
+        const content = document.getElementById('content');
+        const header = document.getElementById('header');
+        const navDots = document.getElementById('navDots');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Создание точек навигации
+        function createDots() {
+            for (let i = 0; i < TOTAL_SLIDES; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                navDots.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / TOTAL_SLIDES) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function showSlide(n) {
+            // Удаляем активный класс со всех слайдов
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'exit');
+            });
+
+            // Добавляем активный класс новому слайду
+            slides[n].classList.add('active');
+
+            // Обновляем кнопки
+            prevBtn.disabled = n === 0;
+            nextBtn.disabled = n === TOTAL_SLIDES - 1;
+
+            // Скрываем header на последнем слайде
+            header.style.display = n === TOTAL_SLIDES - 1 ? 'none' : 'block';
+
+            // Обновляем индикаторы
+            updateDots();
+            updateProgressBar();
+
+            // Скролл к верхней части контента
+            content.scrollTop = 0;
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < TOTAL_SLIDES) {
+                currentSlide = newSlide;
+                showSlide(currentSlide);
+            }
+        }
+
+        function goToSlide(n) {
+            if (n >= 0 && n < TOTAL_SLIDES) {
+                currentSlide = n;
+                showSlide(currentSlide);
+            }
+        }
+
         function openModal(imageSrc) {
             document.getElementById('imageModal').style.display = 'block';
             document.getElementById('modalImage').src = imageSrc;
@@ -580,43 +997,51 @@
             document.getElementById('imageModal').style.display = 'none';
         }
 
+        // Закрытие модалки при клике вне изображения
         document.getElementById('imageModal').addEventListener('click', function(event) {
             if (event.target === this) {
                 closeModal();
             }
         });
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.section');
-        const totalSlides = slides.length;
+        // Закрытие модалки по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
 
-        document.getElementById('totalSlides').textContent = totalSlides;
-
-        function showSlide(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            slides[n].classList.add('active');
-            document.getElementById('currentSlide').textContent = n + 1;
-
-            document.getElementById('prevBtn').disabled = n === 0;
-            document.getElementById('nextBtn').disabled = n === totalSlides - 1;
-
-            const header = document.querySelector('.header');
-            header.style.display = n === totalSlides - 1 ? 'none' : 'block';
-        }
-
-        function changeSlide(direction) {
-            currentSlide += direction;
-            if (currentSlide < 0) currentSlide = 0;
-            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
-            showSlide(currentSlide);
-        }
-
-        // Keyboard navigation
+        // Навигация по клавиатуре
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });
 
+        // Swipe-навигация на мобильных
+        content.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        content.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, false);
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    changeSlide(1); // Свайп влево = следующий слайд
+                } else {
+                    changeSlide(-1); // Свайп вправо = предыдущий слайд
+                }
+            }
+        }
+
+        // Инициализация
+        createDots();
         showSlide(0);
     </script>
 </body>
